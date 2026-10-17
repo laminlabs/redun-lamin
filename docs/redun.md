@@ -93,7 +93,7 @@ artifact.view_lineage()
 ```
 
 ```python
-artifact.transform.describe()
+artifact.run.transform.describe()
 ```
 
 ```python
