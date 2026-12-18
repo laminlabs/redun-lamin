@@ -1,12 +1,6 @@
 import nox
 from laminci import convert_executable_md_files, upload_docs_artifact
-from laminci.nox import (
-    build_docs,
-    install_lamindb,
-    login_testuser1,
-    run_pre_commit,
-    run_pytest,
-)
+from laminci.nox import build_docs, install_lamindb, run_pre_commit, run_pytest
 
 nox.options.default_venv_backend = "none"
 
@@ -25,7 +19,6 @@ def install(session: nox.Session):
 @nox.session
 def build(session):
     convert_executable_md_files()
-    login_testuser1(session)
     run_pytest(session, coverage=False)
     build_docs(session)
     upload_docs_artifact()
